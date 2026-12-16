@@ -38,7 +38,6 @@ All metrics below are directly measured on SuperBolt Labs hardware (**RTX 5090 3
 | **`Qwen4-35B-A3B`** · `GGUF` (`SB-Q4_K_XL` / `SB-IQ3_S`) | **RTX 5090** / **RTX 3090** / Apple Silicon | `llama.cpp` (CUDA / Metal) | **`0.0185`** (`Q4_K_XL`) · **`0.0425`** (`IQ3_S`) | *Pending* | *Pending* | *Pending* | [`llama-cpp-gguf.{sh,ps1}`](./models/qwen4-35b-a3b/) |
 | **`Qwen4-35B-A3B`** · `EXL3` (`4.17–6.00 bpw`) | **RTX 5090** (`32 GiB`) / **RTX 3090** (`24 GiB`) | `ExLlamaV3` / `TabbyAPI` | **`0.0185`** (`6.0b`) · **`0.0411`** (`4.17b SC+MAE`) | *Pending* | *Pending* | *Pending* | [`exllamav3-tabbyapi.{sh,ps1}`](./models/qwen4-35b-a3b/) |
 | **`Qwen4-35B-A3B`** · `MXFP8` (`W8A16` + BF16 Engram) | **1× GB10** (`128 GiB`) / **Dual GB10** | `Flare` · `1M` Context (`FP8` / `NVFP4-4o6K` KV) | **`0.0113`** *(11-dom med)* | *Pending* | *Pending* | *Pending* | [`flare-mxfp8-gb10.sh`](./models/qwen4-35b-a3b/flare-mxfp8-gb10.sh) |
-| **`Qwen4-35B-A3B`** · `KF4-DenseINT8` *(ref)* | **RTX 3090** (`24 GiB`) | `QEngine` · `DFlash2 + MTP-3` | — | `3,612` (`4K`) / `2,969 tok/s` (`32K`) | `85.1 tok/s` (`4K`) · `74.8` (`32K`) | `186.0 tok/s` (`C=4`) | [`models/qwen4-35b-a3b/`](./models/qwen4-35b-a3b/) |
 
 ---
 
