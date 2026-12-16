@@ -74,3 +74,13 @@ Key runtime requirements:
 * **GPU Weight Split:** `~205.5 GiB` total across active GPUs (`TP=2` on `2× 128 GiB`, or `TP=4` on `4× 80 GiB` / `4× 96 GiB`).
 * **Engram / PLE Table:** Keep `ngram_embedding` offloaded to host RAM / NVMe (`0.0 GiB` VRAM) — never quantize or drop the Engram shards.
 * **KV Cache:** Use Q4 / FP4 KV cache to maximize context headroom up to the full `1M`-token window.
+
+---
+
+## Option 3 · Community vLLM &amp; SGLang EXL3 Plugins
+
+Mainline `vLLM` and `SGLang` do not natively load EXL3 checkpoints yet. Community plugins exist for standard EXL3 models:
+* **vLLM:** [`yeasah/vllm-exl3-plugin`](https://github.com/yeasah/vllm-exl3-plugin) (NVIDIA sm_80+ via `vllm.general_plugins`)
+* **SGLang:** [`sybil-solutions/trellis-serve`](https://github.com/sybil-solutions/trellis-serve) (`sglang-exl3`, registering `--quantization exl3` via `sglang.srt.plugins`)
+
+> **Engram SSD-Offload Note:** Because `DeepSeek-V4.1-Flash-1214` relies on an **85 GiB full-precision SSD-offloaded Engram table (`engram.safetensors`)** plus **`DSpark` speculative drafting**, **Hyperflare (`flare` v0.7.5+)** and **ExLlamaV3 / TabbyAPI** remain the recommended production runtimes for zero-VRAM Engram streaming.

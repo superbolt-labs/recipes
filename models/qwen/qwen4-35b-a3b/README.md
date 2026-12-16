@@ -53,3 +53,36 @@ REVISION="main" ./exllamav3-tabbyapi.sh
 # 3. ExLlamaV3 / TabbyAPI (downloads weights & writes tabbyapi-config.yml)
 .\exllamav3-tabbyapi.ps1 -Revision main
 ```
+
+---
+
+## Community vLLM &amp; SGLang EXL3 Runbooks
+
+Neither mainline `vLLM` nor mainline `SGLang` ships native EXL3 loaders yet, but two active community plugins add EXL3 support:
+
+### vLLM (`yeasah/vllm-exl3-plugin` · NVIDIA sm_80+)
+```bash
+git clone --recurse-submodules https://github.com/yeasah/vllm-exl3-plugin
+cd vllm-exl3-plugin && ./install.sh
+
+# Auto-detects quantization_config.quant_method == "exl3" (no --quantization flag required)
+vllm serve superbolt-labs/Qwen4-35B-A3B-EXL3 \
+  --revision 4.00bpw \
+  --kv-cache-dtype fp8
+```
+
+### SGLang (`sybil-solutions/trellis-serve` · `sglang-exl3`)
+```bash
+git clone https://github.com/sybil-solutions/trellis-serve
+cd trellis-serve
+docker build -f cuda/docker/Dockerfile.dev -t sglang-exl3:dev .
+
+python3 -m sglang.launch_server \
+  --model-path ./Qwen4-35B-A3B-EXL3-4.00bpw \
+  --quantization exl3 \
+  --kv-cache-dtype fp8_e4m3 \
+  --enable-multimodal \
+  --port 8000
+```
+
+> **PLE N-Gram Offload Note:** `Qwen4-35B-A3B` includes a **`~21 GiB` `ng8` PLE n-gram table** streamed off-GPU (`0.0 GiB` VRAM) in native **ExLlamaV3 / TabbyAPI**. Check your plugin's release notes for `Qwen4` PLE-offload support; for zero-friction PLE streaming today, use `exllamav3-tabbyapi.sh` / `.ps1`.
