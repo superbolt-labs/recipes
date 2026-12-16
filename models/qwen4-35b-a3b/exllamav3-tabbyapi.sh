@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
-# SuperBolt Labs — Qwen4-35B-A3B EXL3 / EXL3-SC Download & TabbyAPI Config Generator
+# SuperBolt Labs — Qwen4-35B-A3B EXL3 / EXL3-SC Download & TabbyAPI Config Generator (Linux)
 set -euo pipefail
+
+if ! command -v hf >/dev/null 2>&1; then
+  echo "ERROR: 'hf' CLI is not installed or not on PATH." >&2
+  echo '  Install: pip install -U "huggingface_hub[cli,hf_xet]"' >&2
+  exit 1
+fi
 
 REPO="${REPO:-superbolt-labs/Qwen4-35B-A3B-EXL3}"
 REVISION="${REVISION:-main}"         # main (4.17bpw_sc_opt_mae) | 2.00bpw .. 6.00bpw
@@ -28,4 +34,5 @@ model:
 EOF
 
 echo "=== Ready! TabbyAPI config written to: ${CONFIG_OUT} ==="
-echo "Start TabbyAPI with: python start.py --config \"${CONFIG_OUT}\""
+echo "Next: install TabbyAPI (https://github.com/theroyallab/tabbyAPI) and launch:"
+echo "  python start.py --config \"${CONFIG_OUT}\""

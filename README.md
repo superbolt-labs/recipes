@@ -7,8 +7,22 @@
   <h1>SuperBolt Labs · Inference &amp; Serving Recipes</h1>
 
   <p><strong>Production-tested serving, tuning, and benchmarking recipes for <a href="https://huggingface.co/superbolt-labs">SuperBolt Labs</a> quantized models.</strong><br/>
-  Zero-bloat configs for <code>Flare</code> (Blackwell SM120 / SM121), <code>ExLlamaV3</code> / <code>TabbyAPI</code>, and <code>llama.cpp</code>.</p>
+  One-command launchers with automatic prerequisite checks for <strong>Linux</strong>, <strong>Windows (PowerShell)</strong>, and <strong>macOS (Apple Silicon)</strong>.</p>
 </div>
+
+---
+
+## OS &amp; Runtime Compatibility Matrix
+
+| Format / Runtime | Linux (x86_64 &amp; ARM64) | Windows (PowerShell) | macOS (Apple Silicon / Metal) |
+| :--- | :---: | :---: | :---: |
+| **`GGUF` (`llama.cpp`)** | ✅ [`llama-cpp-gguf.sh`](./models/qwen4-35b-a3b/llama-cpp-gguf.sh) | ✅ [`llama-cpp-gguf.ps1`](./models/qwen4-35b-a3b/llama-cpp-gguf.ps1) | ✅ [`llama-cpp-gguf.sh`](./models/qwen4-35b-a3b/llama-cpp-gguf.sh) (`brew install llama.cpp`) |
+| **`NVFP4` (`Flare` · RTX 5090)** | ✅ [`flare-nvfp4-5090.sh`](./models/qwen4-35b-a3b/flare-nvfp4-5090.sh) | ✅ [`flare-nvfp4-5090.ps1`](./models/qwen4-35b-a3b/flare-nvfp4-5090.ps1) | — *(NVIDIA Blackwell CUDA only)* |
+| **`EXL3 / EXL3-SC` (`TabbyAPI`)** | ✅ [`exllamav3-tabbyapi.sh`](./models/qwen4-35b-a3b/exllamav3-tabbyapi.sh) | ✅ [`exllamav3-tabbyapi.ps1`](./models/qwen4-35b-a3b/exllamav3-tabbyapi.ps1) | — *(NVIDIA CUDA only)* |
+| **`MXFP8` (`Flare` · GB10 / H100)** | ✅ [`flare-mxfp8-gb10.sh`](./models/qwen4-35b-a3b/flare-mxfp8-gb10.sh) | WSL2 | — *(NVIDIA CUDA only)* |
+| **Dual-GB10 `Flare` (`DeepSeek-V4.1`)** | ✅ [`serve-flare-2xgb10-rank0.sh`](./models/deepseek-v4.1-flash-1214/serve-flare-2xgb10-rank0.sh) | — *(Dual-GB10 Linux cluster)* | — |
+
+> Every launcher checks for required CLI tools (`hf`, `llama-server`, `flare`) upfront and prints the exact one-line install command for your OS if anything is missing.
 
 ---
 
@@ -17,7 +31,7 @@
 | Model Family | Hugging Face Collection | Formats Covered | Target Hardware | Recipe Directory |
 | :--- | :--- | :--- | :--- | :--- |
 | **`DeepSeek-V4.1-Flash-1214`** | [DeepSeek-V4.1-Flash-1214 Collection](https://huggingface.co/collections/superbolt-labs/deepseek-v41-flash-1214-6b227bb4dca307cdeee7437a) | `EXL3-SC (3.09 bpw)` · Pre-built Dual-GB10 `Flare v0.7.5` Core | Dual `128 GiB GB10` (TP=2), `2× 96–128 GiB`, `4× 48 GiB` | [`models/deepseek-v4.1-flash-1214/`](./models/deepseek-v4.1-flash-1214/) |
-| **`Qwen4-35B-A3B`** | [Qwen4-35B-A3B Collection](https://huggingface.co/collections/superbolt-labs/qwen4-35b-a3b-6b227bb4564af6bdbb6ea5bd) | `GGUF` · `NVFP4` · `MXFP8` · `EXL3 / EXL3-SC` | `16–24 GiB` GPUs, `32 GiB RTX 5090`, `128 GiB GB10` / `H100` | [`models/qwen4-35b-a3b/`](./models/qwen4-35b-a3b/) |
+| **`Qwen4-35B-A3B`** | [Qwen4-35B-A3B Collection](https://huggingface.co/collections/superbolt-labs/qwen4-35b-a3b-6b227bb4564af6bdbb6ea5bd) | `GGUF` · `NVFP4` · `MXFP8` · `EXL3 / EXL3-SC` | `16–24 GiB` GPUs, `32 GiB RTX 5090`, Apple Silicon, `128 GiB GB10` / `H100` | [`models/qwen4-35b-a3b/`](./models/qwen4-35b-a3b/) |
 
 ---
 
@@ -25,8 +39,9 @@
 
 | Available VRAM / Unified RAM | Recommended Model &amp; Format | Runtime | Recipe |
 | :--- | :--- | :--- | :--- |
-| **16–24 GiB GPU** (RTX 3090 / 4090 / 5080) | `Qwen4-35B-A3B` · `EXL3 3.50–4.17 bpw` or `GGUF SB-IQ3_S` / `SB-Q3_K_XL` | `ExLlamaV3` / `llama.cpp` | [`exllamav3-tabbyapi.sh`](./models/qwen4-35b-a3b/exllamav3-tabbyapi.sh) · [`llama-cpp-gguf.sh`](./models/qwen4-35b-a3b/llama-cpp-gguf.sh) |
-| **32 GiB Blackwell** (RTX 5090) | `Qwen4-35B-A3B-NVFP4` (`DFlash2 k=7`, `NVFP4-4o6K` KV, `340–360 tok/s` C=1, `3,842 tok/s` C=64) | `Flare` (Hyperflare) | [`flare-nvfp4-5090.sh`](./models/qwen4-35b-a3b/flare-nvfp4-5090.sh) |
+| **16–24 GiB GPU** (RTX 3090 / 4090 / 5080) | `Qwen4-35B-A3B` · `EXL3 3.50–4.17 bpw` or `GGUF SB-IQ3_S` / `SB-Q3_K_XL` | `ExLlamaV3` / `llama.cpp` | [`exllamav3-tabbyapi.{sh,ps1}`](./models/qwen4-35b-a3b/) · [`llama-cpp-gguf.{sh,ps1}`](./models/qwen4-35b-a3b/) |
+| **Apple Silicon** (`36–128 GiB` Unified RAM) | `Qwen4-35B-A3B-GGUF` (`SB-Q4_K_XL` / `SB-Q6_K_XL`, Metal `-ngl 999`) | `llama.cpp` (Metal) | [`llama-cpp-gguf.sh`](./models/qwen4-35b-a3b/llama-cpp-gguf.sh) |
+| **32 GiB Blackwell** (RTX 5090) | `Qwen4-35B-A3B-NVFP4` (`DFlash2 k=7`, `NVFP4-4o6K` KV, `340–360 tok/s` C=1, `3,842 tok/s` C=64) | `Flare` (Hyperflare) | [`flare-nvfp4-5090.{sh,ps1}`](./models/qwen4-35b-a3b/) |
 | **48–128 GiB** (`GB10` / `H100` / `2× 48 GiB`) | `Qwen4-35B-A3B-MXFP8` (`0.0020` KLD, `1M` context, full `BF16` Engram on NVMe) | `Flare` (Hyperflare) | [`flare-mxfp8-gb10.sh`](./models/qwen4-35b-a3b/flare-mxfp8-gb10.sh) |
 | **2× 128 GiB GB10** (Direct 200GbE RoCE / TCP) | `DeepSeek-V4.1-Flash-1214-EXL3` (`3.09 bpw`, `0.0562` KLD, `DSpark k=7`, Vision, SSD Engrams) | `Flare v0.7.5` (`TP=2`) | [`serve-flare-2xgb10-rank0.sh`](./models/deepseek-v4.1-flash-1214/serve-flare-2xgb10-rank0.sh) |
 
@@ -42,4 +57,4 @@
 
 ## License
 
-Recipes and shell scripts in this repository are licensed under the [Apache 2.0 License](./LICENSE). Individual model weights remain subject to their respective upstream model licenses on Hugging Face.
+Recipes and launch scripts in this repository are licensed under the [Apache 2.0 License](./LICENSE). Individual model weights remain subject to their respective upstream model licenses on Hugging Face.
