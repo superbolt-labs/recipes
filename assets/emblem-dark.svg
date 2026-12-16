@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Fine Swiss drafting box & registration crosshairs -->
+  <rect x="6" y="6" width="88" height="88" rx="1" stroke="#1b2538" stroke-width="0.55"/>
+  <line x1="50" y1="2" x2="50" y2="11" stroke="#334155" stroke-width="0.55"/>
+  <line x1="50" y1="89" x2="50" y2="98" stroke="#334155" stroke-width="0.55"/>
+  <line x1="2" y1="50" x2="11" y2="50" stroke="#334155" stroke-width="0.55"/>
+  <line x1="89" y1="50" x2="98" y2="50" stroke="#334155" stroke-width="0.55"/>
+  <line x1="28" y1="6" x2="28" y2="9.5" stroke="#334155" stroke-width="0.45"/>
+  <line x1="39" y1="6" x2="39" y2="9.5" stroke="#334155" stroke-width="0.45"/>
+  <line x1="61" y1="6" x2="61" y2="9.5" stroke="#334155" stroke-width="0.45"/>
+  <line x1="72" y1="6" x2="72" y2="9.5" stroke="#334155" stroke-width="0.45"/>
+  <line x1="28" y1="90.5" x2="28" y2="94" stroke="#334155" stroke-width="0.45"/>
+  <line x1="39" y1="90.5" x2="39" y2="94" stroke="#334155" stroke-width="0.45"/>
+  <line x1="61" y1="90.5" x2="61" y2="94" stroke="#334155" stroke-width="0.45"/>
+  <line x1="72" y1="90.5" x2="72" y2="94" stroke="#334155" stroke-width="0.45"/>
+  <!-- Mathematically symmetric 2x2 Precision Caliper -->
+  <polygon points="16,16 48,16 48,22.5 22.5,22.5 22.5,48 16,48" fill="#f8fafc"/>
+  <polygon points="52,16 84,16 84,48 77.5,48 77.5,22.5 52,22.5" fill="#f8fafc"/>
+  <polygon points="16,52 22.5,52 22.5,77.5 48,77.5 48,84 16,84" fill="#f8fafc"/>
+  <polygon points="77.5,52 84,52 84,84 52,84 52,77.5 77.5,77.5" fill="#f8fafc"/>
+  <!-- Cross-axis caliper ticks -->
+  <rect x="49.2" y="16" width="1.6" height="13" fill="#cbd5e1" fill-opacity="0.72"/>
+  <rect x="49.2" y="71" width="1.6" height="13" fill="#cbd5e1" fill-opacity="0.72"/>
+  <rect x="16" y="49.2" width="13" height="1.6" fill="#cbd5e1" fill-opacity="0.72"/>
+  <rect x="71" y="49.2" width="13" height="1.6" fill="#cbd5e1" fill-opacity="0.72"/>
+  <!-- Zero-overlap 3-segment stepped Cobalt Bolt -->
+  <polygon points="47,30.5 59,30.5 44.9,54 32.9,54" fill="#0052ff"/>
+  <polygon points="53.8,43.5 67.1,43.5 60.8,54 47.5,54" fill="#3b82f6"/>
+  <polygon points="47.5,56.5 59.3,56.5 47.5,69.5" fill="#0052ff"/>
+</svg>

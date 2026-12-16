@@ -1,0 +1,10 @@
+# SuperBolt Labs — Dual-GB10 Flare v0.7.5 Serving Config
+# Copy to ~/.config/flare/config.toml on both Rank 0 and Rank 1.
+
+[memory]
+# Maximize native FP4 KV cache pool on 128 GiB GB10 unified memory (0.85 GiB per 1M FP4 KV tokens).
+reserve = "0"
+
+[server]
+host = "0.0.0.0"
+port = 8041
