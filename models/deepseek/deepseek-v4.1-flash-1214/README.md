@@ -12,10 +12,10 @@
 
 > **Target Hardware Fit:** Requires `~212 GiB` GPU/unified weight memory (does **not** fit on single RTX 3090 24 GiB or RTX 5090 32 GiB). Tested on **Dual 128 GiB GB10 (`TP=2`, Dual-Rail 200GbE Direct RoCE)** with `Flare v0.7.5`, `DSpark (draft_tokens=7)`, Vision ON, and NVMe SSD Engrams.
 
-| Hardware Profile | Quant &amp; Mean KLD | Runtime | Available KV Cache | Prefill (`8K` / `32K` / `64K` / `128K`) | Decode `C=1` (`0` / `8K` / `32K`) | Decode `C=4` / `C=8` / `C=16` (`8K` agg) |
+| Hardware Profile | Quant &amp; Mean KLD | Runtime | Available KV Cache | Prefill (`8K` / `32K` / `64K` / `128K`) | Decode `C=1` (`0` / `8K` / `32K`) | Decode `C=2` / `C=4` / `C=8` (`8K` agg) |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Dual GB10** (`2× 128 GiB`, `TP=2`, `C=16` untuned baseline) | `EXL3-SC 3.05 bpw` · **`0.0406`** (6-dom) / **`0.0487`** (Wiki2) | `Flare v0.7.5` · `DSpark k=7` | **`2,723,328` tok** (`2.72M` FP4 KV · `2.32 GiB`) | `3,405` / `3,757` / `3,574` / **`3,943 tok/s`** | `41.7` / `41.3` / **`45.2 tok/s`** *(active ITL `48.5–53.6`)* | `97.4` / `134.0` / **`199.4 tok/s`** |
-| **Dual GB10** (`2× 128 GiB`, `TP=2`, `C=8` SM121 autotuned + compiled) | `EXL3-SC 3.05 bpw` · **`0.0406`** (6-dom) / **`0.0487`** (Wiki2) | `Flare v0.7.5` · `DSpark k=7` | **`~4.5–5.5M` tok** *(building now)* | *In progress* | *In progress* | *In progress* |
+| **Dual GB10** (`2× 128 GiB`, `TP=2`, **`C=8` SM121 Autotuned** ★) | `EXL3-SC 3.05 bpw` · **`0.0406`** (6-dom) / **`0.0487`** (Wiki2) | `Flare v0.7.5` · `DSpark k=7` | **`3,655,424` tok** (`3.66M` FP4 KV · `3.1 GiB`, `+34.2%`) | **`3,570`** / **`3,839`** / **`3,849`** / **`3,969 tok/s`** | **`42.1`** / **`41.7`** / `39.6 tok/s` | **`62.1`** / `85.1` / **`131.6 tok/s`** |
+| **Dual GB10** (`2× 128 GiB`, `TP=2`, `C=16` baseline) | `EXL3-SC 3.05 bpw` · **`0.0406`** (6-dom) / **`0.0487`** (Wiki2) | `Flare v0.7.5` · `DSpark k=7` | `2,723,328` tok (`2.72M` FP4 KV · `2.32 GiB`) | `3,405` / `3,757` / `3,574` / `3,943 tok/s` | `41.7` / `41.3` / `45.2 tok/s` | `63.0` / `97.4` / `134.0` (`199.4` @ `C=16`) |
 | **RTX 5090 (32 GiB) / RTX 3090 (24 GiB)** | — | — | — | *N/A — model backbone (`205.5 GiB`) exceeds single-GPU VRAM* | — | — |
 
 ---
