@@ -1,9 +1,22 @@
 # DeepSeek-V4.1-Flash-1214 · Serving &amp; Benchmarking Recipes
 
 * **Hugging Face Collection:** [SuperBolt Labs `DeepSeek-V4.1-Flash-1214` Collection](https://huggingface.co/collections/superbolt-labs/deepseek-v41-flash-1214-6b227bb4dca307cdeee7437a)
-* **Quantized Weights (`3.09 bpw` EXL3-SC):** [`superbolt-labs/DeepSeek-V4.1-Flash-1214-EXL3`](https://huggingface.co/superbolt-labs/DeepSeek-V4.1-Flash-1214-EXL3)
-  * `0.0562` 5-domain mean KLD · `90.87%` Top-1 match · `188.8 GiB` native Engram tables preserved on SSD (`0.0 GiB` GPU VRAM)
+* **Quantized Weights (`3.05 bpw` EXL3-SC):** [`superbolt-labs/DeepSeek-V4.1-Flash-1214-EXL3`](https://huggingface.co/superbolt-labs/DeepSeek-V4.1-Flash-1214-EXL3)
+  * **6-Domain Mean KLD:** **`0.0406 nats`** (`+1.37%` PPL) · **WikiText-2 Mean KLD:** **`0.0487 nats`** (`+3.20%` PPL) *(DOUBLE GOLD vs. upstream FP8+MXFP4 reference; `0.0686` 6-dom KLD / `89.38%` Top-1 vs. unquantized BF16)*
+  * **Engrams:** `188.83 GiB` native unquantized Engram tables preserved on NVMe SSD (`0.0 GiB` GPU VRAM)
 * **Pre-Compiled Dual-GB10 Flare Core:** [`superbolt-labs/DeepSeek-V4.1-Flash-1214-EXL3-Flare-2xGB10`](https://huggingface.co/superbolt-labs/DeepSeek-V4.1-Flash-1214-EXL3-Flare-2xGB10)
+
+---
+
+## Verified Hardware Speed &amp; KLD Benchmarks
+
+> **Target Hardware Fit:** Requires `~212 GiB` GPU/unified weight memory (does **not** fit on single RTX 3090 24 GiB or RTX 5090 32 GiB). Tested on **Dual 128 GiB GB10 (`TP=2`, Dual-Rail 200GbE Direct RoCE)** with `Flare v0.7.5`, `DSpark (draft_tokens=7)`, Vision ON, and NVMe SSD Engrams.
+
+| Hardware Profile | Quant &amp; Mean KLD | Runtime &amp; KV Pool | Prefill (`8K` / `32K` / `64K` / `128K`) | Decode `C=1` (`0` / `8K` / `32K`) | Decode `C=4` / `C=8` / `C=16` (`8K` agg) |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **Dual GB10** (`2× 128 GiB`, `TP=2`, `C=16` untuned baseline) | `EXL3-SC 3.05 bpw` · **`0.0406`** (6-dom) / **`0.0487`** (Wiki2) | `Flare v0.7.5` · `DSpark k=7` · `2.72M` FP4 KV | `3,405` / `3,757` / `3,574` / **`3,943 tok/s`** | `41.7` / `41.3` / **`45.2 tok/s`** *(active ITL `48.5–53.6`)* | `97.4` / `134.0` / **`199.4 tok/s`** |
+| **Dual GB10** (`2× 128 GiB`, `TP=2`, `C=8` SM121 autotuned + compiled) | `EXL3-SC 3.05 bpw` · **`0.0406`** (6-dom) / **`0.0487`** (Wiki2) | `Flare v0.7.5` · `DSpark k=7` · `~4.5–5.5M` FP4 KV target | *In progress (building now)* | *In progress* | *In progress* |
+| **RTX 5090 (32 GiB) / RTX 3090 (24 GiB)** | — | — | *N/A — model backbone (`205.5 GiB`) exceeds single-GPU VRAM* | — | — |
 
 ---
 
@@ -50,7 +63,7 @@ BASE_URL="http://127.0.0.1:8041" ./benchmark.sh
 
 ## Option 2 · `ExLlamaV3` / `TabbyAPI` (`2× 96–128 GiB` or `4× 48 GiB`)
 
-Download the standalone `3.09 bpw` EXL3-SC weights directly:
+Download the standalone `3.05 bpw` EXL3-SC weights directly:
 
 ```bash
 pip install -U "huggingface_hub[cli,hf_xet]"
@@ -58,6 +71,6 @@ hf download superbolt-labs/DeepSeek-V4.1-Flash-1214-EXL3 --local-dir ./DeepSeek-
 ```
 
 Key runtime requirements:
-* **GPU Weight Split:** `~212 GiB` total across active GPUs (`TP=2` on `2× 128 GiB`, or `TP=4` on `4× 80 GiB` / `4× 96 GiB`).
+* **GPU Weight Split:** `~205.5 GiB` total across active GPUs (`TP=2` on `2× 128 GiB`, or `TP=4` on `4× 80 GiB` / `4× 96 GiB`).
 * **Engram / PLE Table:** Keep `ngram_embedding` offloaded to host RAM / NVMe (`0.0 GiB` VRAM) — never quantize or drop the Engram shards.
 * **KV Cache:** Use Q4 / FP4 KV cache to maximize context headroom up to the full `1M`-token window.

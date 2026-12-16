@@ -26,24 +26,28 @@
 
 ---
 
+## Verified Hardware Speed &amp; Mean KLD Overview
+
+All metrics below are directly measured on SuperBolt Labs hardware (**RTX 5090 32 GiB**, **RTX 3090 24 GiB**, and **Dual 128 GiB GB10**). Unmeasured cells are explicitly marked *Pending* — zero extrapolated numbers.
+
+| Model &amp; Format | Target Hardware | Runtime &amp; Spec Decode | Mean KLD (nats) | Prefill (`8K` / Long) | Decode `C=1` | Peak Batch Throughput | Recipe |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **`DeepSeek-V4.1-Flash-1214`** · `EXL3-SC 3.05 bpw` | **Dual GB10** (`2× 128 GiB`, `TP=2`) | `Flare v0.7.5` · `DSpark (k=7)` · FP4 KV | **`0.0406`** *(6-dom)* / **`0.0487`** *(Wiki2)* | `3,405` / **`3,943 tok/s`** (`128K`) | `41.7–45.2 tok/s` (`48.5–53.6` active ITL) | **`199.4 tok/s`** (`C=16`, `8K`) | [`models/deepseek-v4.1-flash-1214/`](./models/deepseek-v4.1-flash-1214/) |
+| **`Qwen4-35B-A3B`** · `NVFP4` (`quality_w4a16`) | **RTX 5090** (`32 GiB`) | `Flare` · `DFlash2 (k=7)` · `NVFP4-4o6K` KV | **`0.0427`** *(5-dom)* | `26,612` / `27,345 tok/s` (`32K`) | **`340.1 tok/s`** (`8K`) · `317.6` (`32K`) | **`3,295.8`** (`C=47+DF2`) · **`3,841.7 tok/s`** (`C=64`) | [`flare-nvfp4-5090.{sh,ps1}`](./models/qwen4-35b-a3b/) |
+| **`Qwen4-35B-A3B`** · `NVFP4` (`BF16 / FP8 KV`) | **RTX 5090** (`32 GiB`) | `Flare` · `DFlash2 (k=7)` | **`0.0427`** *(5-dom)* | `27,390` / **`28,169 tok/s`** (`32K`) | `337.2` (`8K`) · **`360.0 tok/s`** (`32K`) | `2,075.9 tok/s` (`C=16`) | [`flare-nvfp4-5090.{sh,ps1}`](./models/qwen4-35b-a3b/) |
+| **`Qwen4-35B-A3B`** · `GGUF` (`SB-Q4_K_XL` / `SB-IQ3_S`) | **RTX 5090** / **RTX 3090** / Apple Silicon | `llama.cpp` (CUDA / Metal) | **`0.0185`** (`Q4_K_XL`) · **`0.0425`** (`IQ3_S`) | *Pending* | *Pending* | *Pending* | [`llama-cpp-gguf.{sh,ps1}`](./models/qwen4-35b-a3b/) |
+| **`Qwen4-35B-A3B`** · `EXL3` (`4.17–6.00 bpw`) | **RTX 5090** (`32 GiB`) / **RTX 3090** (`24 GiB`) | `ExLlamaV3` / `TabbyAPI` | **`0.0185`** (`6.0b`) · **`0.0411`** (`4.17b SC+MAE`) | *Pending* | *Pending* | *Pending* | [`exllamav3-tabbyapi.{sh,ps1}`](./models/qwen4-35b-a3b/) |
+| **`Qwen4-35B-A3B`** · `MXFP8` (`W8A16` + BF16 Engram) | **1× GB10** (`128 GiB`) / **Dual GB10** | `Flare` · `1M` Context (`FP8` / `NVFP4-4o6K` KV) | **`0.0113`** *(11-dom med)* | *Pending* | *Pending* | *Pending* | [`flare-mxfp8-gb10.sh`](./models/qwen4-35b-a3b/flare-mxfp8-gb10.sh) |
+| **`Qwen4-35B-A3B`** · `KF4-DenseINT8` *(ref)* | **RTX 3090** (`24 GiB`) | `QEngine` · `DFlash2 + MTP-3` | — | `3,612` (`4K`) / `2,969 tok/s` (`32K`) | `85.1 tok/s` (`4K`) · `74.8` (`32K`) | `186.0 tok/s` (`C=4`) | [`models/qwen4-35b-a3b/`](./models/qwen4-35b-a3b/) |
+
+---
+
 ## Model Catalog
 
 | Model Family | Hugging Face Collection | Formats Covered | Target Hardware | Recipe Directory |
 | :--- | :--- | :--- | :--- | :--- |
-| **`DeepSeek-V4.1-Flash-1214`** | [DeepSeek-V4.1-Flash-1214 Collection](https://huggingface.co/collections/superbolt-labs/deepseek-v41-flash-1214-6b227bb4dca307cdeee7437a) | `EXL3-SC (3.09 bpw)` · Pre-built Dual-GB10 `Flare v0.7.5` Core | Dual `128 GiB GB10` (TP=2), `2× 96–128 GiB`, `4× 48 GiB` | [`models/deepseek-v4.1-flash-1214/`](./models/deepseek-v4.1-flash-1214/) |
-| **`Qwen4-35B-A3B`** | [Qwen4-35B-A3B Collection](https://huggingface.co/collections/superbolt-labs/qwen4-35b-a3b-6b227bb4564af6bdbb6ea5bd) | `GGUF` · `NVFP4` · `MXFP8` · `EXL3 / EXL3-SC` | `16–24 GiB` GPUs, `32 GiB RTX 5090`, Apple Silicon, `128 GiB GB10` / `H100` | [`models/qwen4-35b-a3b/`](./models/qwen4-35b-a3b/) |
-
----
-
-## Quick Hardware Picker
-
-| Available VRAM / Unified RAM | Recommended Model &amp; Format | Runtime | Recipe |
-| :--- | :--- | :--- | :--- |
-| **16–24 GiB GPU** (RTX 3090 / 4090 / 5080) | `Qwen4-35B-A3B` · `EXL3 3.50–4.17 bpw` or `GGUF SB-IQ3_S` / `SB-Q3_K_XL` | `ExLlamaV3` / `llama.cpp` | [`exllamav3-tabbyapi.{sh,ps1}`](./models/qwen4-35b-a3b/) · [`llama-cpp-gguf.{sh,ps1}`](./models/qwen4-35b-a3b/) |
-| **Apple Silicon** (`36–128 GiB` Unified RAM) | `Qwen4-35B-A3B-GGUF` (`SB-Q4_K_XL` / `SB-Q6_K_XL`, Metal `-ngl 999`) | `llama.cpp` (Metal) | [`llama-cpp-gguf.sh`](./models/qwen4-35b-a3b/llama-cpp-gguf.sh) |
-| **32 GiB Blackwell** (RTX 5090) | `Qwen4-35B-A3B-NVFP4` (`DFlash2 k=7`, `NVFP4-4o6K` KV, `340–360 tok/s` C=1, `3,842 tok/s` C=64) | `Flare` (Hyperflare) | [`flare-nvfp4-5090.{sh,ps1}`](./models/qwen4-35b-a3b/) |
-| **48–128 GiB** (`GB10` / `H100` / `2× 48 GiB`) | `Qwen4-35B-A3B-MXFP8` (`0.0020` KLD, `1M` context, full `BF16` Engram on NVMe) | `Flare` (Hyperflare) | [`flare-mxfp8-gb10.sh`](./models/qwen4-35b-a3b/flare-mxfp8-gb10.sh) |
-| **2× 128 GiB GB10** (Direct 200GbE RoCE / TCP) | `DeepSeek-V4.1-Flash-1214-EXL3` (`3.09 bpw`, `0.0562` KLD, `DSpark k=7`, Vision, SSD Engrams) | `Flare v0.7.5` (`TP=2`) | [`serve-flare-2xgb10-rank0.sh`](./models/deepseek-v4.1-flash-1214/serve-flare-2xgb10-rank0.sh) |
+| **`DeepSeek-V4.1-Flash-1214`** | [DeepSeek-V4.1-Flash-1214 Collection](https://huggingface.co/collections/superbolt-labs/deepseek-v41-flash-1214-6b227bb4dca307cdeee7437a) | `EXL3-SC (3.05 bpw)` · Pre-built Dual-GB10 `Flare v0.7.5` Core | Dual `128 GiB GB10` (TP=2), `2× 96–128 GiB`, `4× 48 GiB` | [`models/deepseek-v4.1-flash-1214/`](./models/deepseek-v4.1-flash-1214/) |
+| **`Qwen4-35B-A3B`** | [Qwen4-35B-A3B Collection](https://huggingface.co/collections/superbolt-labs/qwen4-35b-a3b-6b227bb4564af6bdbb6ea5bd) | `GGUF` · `NVFP4` · `MXFP8` · `EXL3 / EXL3-SC` | `16–24 GiB` GPUs (RTX 3090), `32 GiB RTX 5090`, Apple Silicon, `128 GiB GB10` | [`models/qwen4-35b-a3b/`](./models/qwen4-35b-a3b/) |
 
 ---
 
