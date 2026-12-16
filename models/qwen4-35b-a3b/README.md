@@ -13,15 +13,15 @@
 
 ## Verified Hardware Speed &amp; Mean KLD Benchmarks (RTX 5090 · RTX 3090 · GB10)
 
-| Hardware | Format &amp; Quant | Mean KLD (nats) | Runtime &amp; KV Config | Prefill (`8K` / `32K`) | Decode `C=1` (`8K` / `32K`) | Peak Batch Throughput |
-| :--- | :--- | :---: | :--- | :---: | :---: | :---: |
-| **RTX 5090 (32 GiB)** | `NVFP4` (`quality_w4a16` · `22.7 GiB`) | **`0.0427`** *(5-dom)* | `Flare` · `DFlash2 (k=7)` · **BF16 KV** (`354K` tok) | `26,506` / `27,055 tok/s` | `328.7` / **`360.0 tok/s`** | `2,050.3 tok/s` (`C=16`) |
-| **RTX 5090 (32 GiB)** | `NVFP4` (`quality_w4a16` · `22.7 GiB`) | **`0.0427`** *(5-dom)* | `Flare` · `DFlash2 (k=7)` · **FP8 KV** (`688K` tok) | `27,390` / **`28,169 tok/s`** | `337.2` / `316.8 tok/s` | `2,075.9 tok/s` (`C=16`) |
-| **RTX 5090 (32 GiB)** | `NVFP4` (`quality_w4a16` · `22.7 GiB`) | **`0.0427`** *(5-dom)* | `Flare` · `DFlash2 (k=7)` · **NVFP4-4o6K KV** (`1.16M` tok) | `26,612` / `27,345 tok/s` | **`340.1`** / `317.6 tok/s` | **`3,295.8 tok/s`** (`C=47+DF2`) · **`3,841.7 tok/s`** (`C=64` no-MTP) |
-| **RTX 5090 (32 GiB)** | `GGUF` (`SB-Q4_K_XL` / `SB-IQ3_S`) | **`0.0185`** / **`0.0425`** | `llama.cpp` (CUDA, `Q8_0` KV) | *Pending* | *Pending* | *Pending* |
-| **RTX 5090 (32 GiB)** | `EXL3` (`4.17–6.00 bpw`) | **`0.0411`** / **`0.0185`** | `ExLlamaV3` / `TabbyAPI` (`Q4` KV) | *Pending* | *Pending* | *Pending* |
-| **RTX 3090 (24 GiB)** | `EXL3` (`3.50–4.17 bpw`) / `GGUF` (`SB-IQ3_S`) | **`0.0685`** / **`0.0411`** / **`0.0425`** | `ExLlamaV3` / `llama.cpp` | *Pending* | *Pending* | *Pending* |
-| **1× / Dual GB10 (128 GiB)** | `MXFP8` (`W8A16` + Full `BF16` NVMe Engram) | **`0.0113`** *(11-dom med)* | `Flare` · `1M` ctx (`FP8` / `NVFP4-4o6K` KV) | *Pending* | *Pending* | *Pending* |
+| Hardware | Format &amp; Quant | Mean KLD (nats) | Runtime &amp; KV Format | Available KV Cache | Prefill (`8K` / `32K`) | Decode `C=1` (`8K` / `32K`) | Peak Batch Throughput |
+| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
+| **RTX 5090 (32 GiB)** | `NVFP4` (`quality_w4a16` · `22.7 GiB`) | **`0.0427`** *(5-dom)* | `Flare` · `DFlash2 (k=7)` · **BF16 KV** | **`354,304` tok** (`8.08 GiB` pool) | `26,506` / `27,055 tok/s` | `328.7` / **`360.0 tok/s`** | `2,050.3 tok/s` (`C=16`) |
+| **RTX 5090 (32 GiB)** | `NVFP4` (`quality_w4a16` · `22.7 GiB`) | **`0.0427`** *(5-dom)* | `Flare` · `DFlash2 (k=7)` · **FP8 KV** | **`688,128` tok** (`8.08 GiB` pool) | `27,390` / **`28,169 tok/s`** | `337.2` / `316.8 tok/s` | `2,075.9 tok/s` (`C=16`) |
+| **RTX 5090 (32 GiB)** | `NVFP4` (`quality_w4a16` · `22.7 GiB`) | **`0.0427`** *(5-dom)* | `Flare` · `DFlash2 (k=7)` · **NVFP4-4o6K KV** | **`1,163,264` tok** (`3.28×` vs BF16) | `26,612` / `27,345 tok/s` | **`340.1`** / `317.6 tok/s` | **`3,295.8`** (`C=47+DF2`) · **`3,841.7 tok/s`** (`C=64` no-MTP) |
+| **RTX 5090 (32 GiB)** | `GGUF` (`SB-Q4_K_XL` / `SB-IQ3_S`) | **`0.0185`** / **`0.0425`** | `llama.cpp` (CUDA, `Q8_0` KV) | *Pending* | *Pending* | *Pending* | *Pending* |
+| **RTX 5090 (32 GiB)** | `EXL3` (`4.17–6.00 bpw`) | **`0.0411`** / **`0.0185`** | `ExLlamaV3` / `TabbyAPI` (`Q4` KV) | *Pending* | *Pending* | *Pending* | *Pending* |
+| **RTX 3090 (24 GiB)** | `EXL3` (`3.50–4.17 bpw`) / `GGUF` (`SB-IQ3_S`) | **`0.0685`** / **`0.0411`** / **`0.0425`** | `ExLlamaV3` / `llama.cpp` | *Pending* | *Pending* | *Pending* | *Pending* |
+| **1× / Dual GB10 (128 GiB)** | `MXFP8` (`W8A16` + Full `BF16` NVMe Engram) | **`0.0113`** *(11-dom med)* | `Flare` · `FP8` / `NVFP4-4o6K` KV | **`1,000,000` tok** *(verified `1M` window)* | *Pending* | *Pending* | *Pending* |
 
 ---
 
