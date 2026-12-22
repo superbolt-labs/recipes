@@ -9,7 +9,7 @@ if ! command -v flare >/dev/null 2>&1; then
   exit 1
 fi
 
-HEAD_IP="${HEAD_IP:?Set HEAD_IP to your Rank 0 head node IP (e.g. HEAD_IP=192.168.177.11 ./serve-flare-2xgb10-rank1.sh)}"
+HEAD_IP="${HEAD_IP:?Set HEAD_IP to your Rank 0 head node IP (e.g. HEAD_IP=198.51.100.11 ./serve-flare-2xgb10-rank1.sh)}"
 RENDEZVOUS_PORT="${RENDEZVOUS_PORT:-29640}"
 CONFIG_PATH="${CONFIG_PATH:-$HOME/.config/flare/config.toml}"
 

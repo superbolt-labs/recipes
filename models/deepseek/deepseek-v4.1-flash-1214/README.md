@@ -39,7 +39,7 @@ flare trust add ~/.config/flare/superbolt-labs/publisher.json
 
 **On Rank 0 (Head node):**
 ```bash
-HEAD_IP="192.168.177.11" \
+HEAD_IP="198.51.100.11" \
 PORT=8041 \
 MAX_CONCURRENCY=8 \
 EMBEDDING_CACHE="128M" \
@@ -48,7 +48,7 @@ EMBEDDING_CACHE="128M" \
 
 **On Rank 1 (Worker node):**
 ```bash
-HEAD_IP="192.168.177.11" \
+HEAD_IP="198.51.100.11" \
 ./serve-flare-2xgb10-rank1.sh
 ```
 
