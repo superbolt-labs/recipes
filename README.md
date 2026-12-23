@@ -53,6 +53,8 @@ All metrics below are directly measured on SuperBolt Labs hardware (**RTX 5090 3
 | **`Muse-Glimmer-1.5-30B`** | [Muse Glimmer 1.5 30B Collection](https://huggingface.co/collections/superbolt-labs/muse-glimmer-15-30b-6b26c85c95e8b631cc36c6eb) | `GGUF` (`SB-Q8_0` → `SB-IQ2_XS` + DFlash-2 + Vision) | `32 GiB RTX 5090`, `24 GiB RTX 3090`, Apple Silicon, `128 GiB GB10` | [`models/meta/muse-glimmer-1.5-30b/`](./models/meta/muse-glimmer-1.5-30b/) |
 | **`Qwen4-35B-A3B`** | [Qwen4-35B-A3B Collection](https://huggingface.co/collections/superbolt-labs/qwen4-35b-a3b-6b227bb4564af6bdbb6ea5bd) | `GGUF` · `NVFP4` · `MXFP8` · `EXL3 / EXL3-SC` | `16–24 GiB` GPUs (RTX 3090), `32 GiB RTX 5090`, Apple Silicon, `128 GiB GB10` | [`models/qwen/qwen4-35b-a3b/`](./models/qwen/qwen4-35b-a3b/) |
 | **`Qwen3.8-27B`** | [Qwen3.8-27B Collection](https://huggingface.co/collections/superbolt-labs/qwen38-27b-6b23acbd00fbf0c875b62ad4) | `GGUF` (`SB-Q8_0` → `SB-IQ1_M`) · `EXL3-SC` (`2.50–4.00 bpw`) | `12–24 GiB` GPUs (RTX 3090), `32 GiB RTX 5090`, Apple Silicon, `128 GiB GB10` | [`models/qwen/qwen3.8-27b/`](./models/qwen/qwen3.8-27b/) |
+| **`Test`** | [Test Collection](https://huggingface.co/collections/superbolt-labs/test-collection) | `Flare` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/test/`](./models/other/test/) |
+| **`NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16`** | [NVIDIA-Nemotron-Labs-Dory2.0-4B Collection](https://huggingface.co/collections/superbolt-labs/nvidia-nemotron-labs-dory20-4b-6b2afc74a8f48b1cb26d6a37) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/nvidia/nvidia-nemotron-labs-dory2.0-4b-bf16/`](./models/nvidia/nvidia-nemotron-labs-dory2.0-4b-bf16/) |
 
 ---
 
