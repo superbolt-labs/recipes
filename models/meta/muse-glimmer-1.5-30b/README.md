@@ -37,3 +37,4 @@ TIER="SB-Q4_K_XL" ./llama-cpp-gguf.sh
 .\llama-cpp-gguf.ps1 -Tier SB-Q4_K_XL -Port 8080
 ```
 - **Flare:** [`superbolt-labs/Muse-Glimmer-1.5-30B-NVFP4-Flare`](https://huggingface.co/superbolt-labs/Muse-Glimmer-1.5-30B-NVFP4-Flare)
+- **EXL3:** [`superbolt-labs/Muse-Glimmer-1.5-30B-EXL3`](https://huggingface.co/superbolt-labs/Muse-Glimmer-1.5-30B-EXL3)
