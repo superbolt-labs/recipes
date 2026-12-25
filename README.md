@@ -55,6 +55,7 @@ All metrics below are directly measured on SuperBolt Labs hardware (**RTX 5090 3
 | **`Qwen3.8-27B`** | [Qwen3.8-27B Collection](https://huggingface.co/collections/superbolt-labs/qwen38-27b-6b23acbd00fbf0c875b62ad4) | `GGUF` (`SB-Q8_0` → `SB-IQ1_M`) · `EXL3-SC` (`2.50–4.00 bpw`) | `12–24 GiB` GPUs (RTX 3090), `32 GiB RTX 5090`, Apple Silicon, `128 GiB GB10` | [`models/qwen/qwen3.8-27b/`](./models/qwen/qwen3.8-27b/) |
 | **`Test`** | [Test Collection](https://huggingface.co/collections/superbolt-labs/test-collection) | `Flare` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/test/`](./models/other/test/) |
 | **`NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16`** | [NVIDIA-Nemotron-Labs-Dory2.0-4B Collection](https://huggingface.co/collections/superbolt-labs/nvidia-nemotron-labs-dory20-4b-6b2afc74a8f48b1cb26d6a37) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/nvidia/nvidia-nemotron-labs-dory2.0-4b-bf16/`](./models/nvidia/nvidia-nemotron-labs-dory2.0-4b-bf16/) |
+| **`gemma-4-31B-it`** | [gemma-4-31B-it Collection](https://huggingface.co/collections/superbolt-labs/gemma-4-31b-it-6b2d564f8a4670da58a72683) | `EXL3` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/google/gemma-4-31b-it/`](./models/google/gemma-4-31b-it/) |
 
 ---
 
