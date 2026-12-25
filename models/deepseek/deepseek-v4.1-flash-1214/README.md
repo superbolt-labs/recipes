@@ -84,3 +84,4 @@ Mainline `vLLM` and `SGLang` do not natively load EXL3 checkpoints yet. Communit
 * **SGLang:** [`sybil-solutions/trellis-serve`](https://github.com/sybil-solutions/trellis-serve) (`sglang-exl3`, registering `--quantization exl3` via `sglang.srt.plugins`)
 
 > **Engram SSD-Offload Note:** Because `DeepSeek-V4.1-Flash-1214` relies on an **85 GiB full-precision SSD-offloaded Engram table (`engram.safetensors`)** plus **`DSpark` speculative drafting**, **Hyperflare (`flare` v0.7.5+)** and **ExLlamaV3 / TabbyAPI** remain the recommended production runtimes for zero-VRAM Engram streaming.
+- **Flare:** [`superbolt-labs/DeepSeek-V4.1-Flash-1214-TrellisMX-Flare-2xGB10`](https://huggingface.co/superbolt-labs/DeepSeek-V4.1-Flash-1214-TrellisMX-Flare-2xGB10)
