@@ -56,6 +56,7 @@ All metrics below are directly measured on SuperBolt Labs hardware (**RTX 5090 3
 | **`Test`** | [Test Collection](https://huggingface.co/collections/superbolt-labs/test-collection) | `Flare` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/test/`](./models/other/test/) |
 | **`NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16`** | [NVIDIA-Nemotron-Labs-Dory2.0-4B Collection](https://huggingface.co/collections/superbolt-labs/nvidia-nemotron-labs-dory20-4b-6b2afc74a8f48b1cb26d6a37) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/nvidia/nvidia-nemotron-labs-dory2.0-4b-bf16/`](./models/nvidia/nvidia-nemotron-labs-dory2.0-4b-bf16/) |
 | **`gemma-4-31B-it`** | [gemma-4-31B-it Collection](https://huggingface.co/collections/superbolt-labs/gemma-4-31b-it-6b2d564f8a4670da58a72683) | `EXL3` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/google/gemma-4-31b-it/`](./models/google/gemma-4-31b-it/) |
+| **`gemma-4-26B-A4B-it`** | [gemma-4-26B-A4B-it Collection](https://huggingface.co/collections/superbolt-labs/gemma-4-26b-a4b-it-6b2ebaa67ab2b278c1abc60b) | `EXL3` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/google/gemma-4-26b-a4b-it/`](./models/google/gemma-4-26b-a4b-it/) |
 
 ---
 
