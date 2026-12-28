@@ -60,6 +60,7 @@ All metrics below are directly measured on SuperBolt Labs hardware (**RTX 5090 3
 | **`Swift-Qwen4-35B-A3B`** | [Swift-Qwen4-35B-A3B Collection](https://huggingface.co/collections/superbolt-labs/swift-qwen4-35b-a3b-6b31be8fc9173d0a8b9b5928) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/swift-qwen4-35b-a3b/`](./models/other/swift-qwen4-35b-a3b/) |
 | **`LFM3-1.7B`** | [LFM3-1.7B Collection](https://huggingface.co/collections/superbolt-labs/lfm3-17b-6b32c48ca44a25c7f9ff8119) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/lfm3-1.7b/`](./models/other/lfm3-1.7b/) |
 | **`LFM3-VL-2B`** | [LFM3-VL-2B Collection](https://huggingface.co/collections/superbolt-labs/lfm3-vl-2b-6b32c7efd2dbbf86941de864) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/lfm3-vl-2b/`](./models/other/lfm3-vl-2b/) |
+| **`LFM3-Omni-2B`** | [LFM3-Omni-2B Collection](https://huggingface.co/collections/superbolt-labs/lfm3-omni-2b-6b32c9133720958fd53d37ee) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/lfm3-omni-2b/`](./models/other/lfm3-omni-2b/) |
 
 ---
 
