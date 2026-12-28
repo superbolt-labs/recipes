@@ -59,6 +59,7 @@ All metrics below are directly measured on SuperBolt Labs hardware (**RTX 5090 3
 | **`Inkling-2-Mini`** | [Inkling-2-Mini Collection](https://huggingface.co/collections/superbolt-labs/inkling-2-mini-6b2fcc2d2164d6df3f06cf88) | `EXL3` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/thinkingmachines/inkling-2-mini/`](./models/thinkingmachines/inkling-2-mini/) |
 | **`Swift-Qwen4-35B-A3B`** | [Swift-Qwen4-35B-A3B Collection](https://huggingface.co/collections/superbolt-labs/swift-qwen4-35b-a3b-6b31be8fc9173d0a8b9b5928) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/swift-qwen4-35b-a3b/`](./models/other/swift-qwen4-35b-a3b/) |
 | **`LFM3-1.7B`** | [LFM3-1.7B Collection](https://huggingface.co/collections/superbolt-labs/lfm3-17b-6b32c48ca44a25c7f9ff8119) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/lfm3-1.7b/`](./models/other/lfm3-1.7b/) |
+| **`LFM3-VL-2B`** | [LFM3-VL-2B Collection](https://huggingface.co/collections/superbolt-labs/lfm3-vl-2b-6b32c7efd2dbbf86941de864) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/lfm3-vl-2b/`](./models/other/lfm3-vl-2b/) |
 
 ---
 
