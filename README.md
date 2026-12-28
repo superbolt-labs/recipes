@@ -57,6 +57,7 @@ All metrics below are directly measured on SuperBolt Labs hardware (**RTX 5090 3
 | **`gemma-4-31B-it`** | [gemma-4-31B-it Collection](https://huggingface.co/collections/superbolt-labs/gemma-4-31b-it-6b2d564f8a4670da58a72683) | `EXL3` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/google/gemma-4-31b-it/`](./models/google/gemma-4-31b-it/) |
 | **`gemma-4-26B-A4B-it`** | [gemma-4-26B-A4B-it Collection](https://huggingface.co/collections/superbolt-labs/gemma-4-26b-a4b-it-6b2ebaa67ab2b278c1abc60b) | `EXL3` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/google/gemma-4-26b-a4b-it/`](./models/google/gemma-4-26b-a4b-it/) |
 | **`Inkling-2-Mini`** | [Inkling-2-Mini Collection](https://huggingface.co/collections/superbolt-labs/inkling-2-mini-6b2fcc2d2164d6df3f06cf88) | `EXL3` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/thinkingmachines/inkling-2-mini/`](./models/thinkingmachines/inkling-2-mini/) |
+| **`Swift-Qwen4-35B-A3B`** | [Swift-Qwen4-35B-A3B Collection](https://huggingface.co/collections/superbolt-labs/swift-qwen4-35b-a3b-6b31be8fc9173d0a8b9b5928) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/swift-qwen4-35b-a3b/`](./models/other/swift-qwen4-35b-a3b/) |
 
 ---
 
