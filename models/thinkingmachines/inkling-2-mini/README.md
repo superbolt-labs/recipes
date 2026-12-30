@@ -13,3 +13,4 @@
 ```
 
 > Measured KLD, Top-1% agreement, and hardware throughput receipts are published directly on each Hugging Face model card linked above.
+- **GGUF:** [`superbolt-labs/Inkling-2-Mini-GGUF`](https://huggingface.co/superbolt-labs/Inkling-2-Mini-GGUF)
