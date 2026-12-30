@@ -63,6 +63,7 @@ All metrics below are directly measured on SuperBolt Labs hardware (**RTX 5090 3
 | **`LFM3-Omni-2B`** | [LFM3-Omni-2B Collection](https://huggingface.co/collections/superbolt-labs/lfm3-omni-2b-6b32c9133720958fd53d37ee) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/other/lfm3-omni-2b/`](./models/other/lfm3-omni-2b/) |
 | **`Qwen3.5-0.8B`** | [Qwen3.5-0.8B Collection](https://huggingface.co/collections/superbolt-labs/qwen35-08b-6b3585a1e161c688934cc47f) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/qwen/qwen3.5-0.8b/`](./models/qwen/qwen3.5-0.8b/) |
 | **`Qwen3.5-2B`** | [Qwen3.5-2B Collection](https://huggingface.co/collections/superbolt-labs/qwen35-2b-6b3586514c44b7d3cdfa2399) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/qwen/qwen3.5-2b/`](./models/qwen/qwen3.5-2b/) |
+| **`gemma-4-E2B-it`** | [gemma-4-E2B-it Collection](https://huggingface.co/collections/superbolt-labs/gemma-4-e2b-it-6b3587717678261a3dde73cd) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/google/gemma-4-e2b-it/`](./models/google/gemma-4-e2b-it/) |
 
 ---
 
