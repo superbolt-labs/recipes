@@ -71,6 +71,7 @@ All metrics below are directly measured on SuperBolt Labs hardware (**RTX 5090 3
 | **`Qwen3.6-27B`** | [Qwen3.6-27B Collection](https://huggingface.co/collections/superbolt-labs/qwen36-27b-6b359071265deeba03dc08cc) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/qwen/qwen3.6-27b/`](./models/qwen/qwen3.6-27b/) |
 | **`Qwen3.5-27B`** | [Qwen3.5-27B Collection](https://huggingface.co/collections/superbolt-labs/qwen35-27b-6b3599964d811035bccb4b5e) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/qwen/qwen3.5-27b/`](./models/qwen/qwen3.5-27b/) |
 | **`Qwen3.6-35B-A3B`** | [Qwen3.6-35B-A3B Collection](https://huggingface.co/collections/superbolt-labs/qwen36-35b-a3b-6b35a34fb270c686823b1358) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/qwen/qwen3.6-35b-a3b/`](./models/qwen/qwen3.6-35b-a3b/) |
+| **`NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16`** | [NVIDIA-Nemotron-3.5-Lightning-30B-A3B Collection](https://huggingface.co/collections/superbolt-labs/nvidia-nemotron-35-lightning-30b-a3b-6b35b7aef7e719c78a4508b2) | `GGUF` | RTX 5090 / RTX 3090 / Apple Silicon / GB10 | [`models/nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-bf16/`](./models/nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-bf16/) |
 
 ---
 
